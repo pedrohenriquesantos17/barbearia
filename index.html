@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Elite</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>✂ BARBEARIA ELITE</h1>
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#cortes">Cortes</a>
+        <a href="#agendamento">Agendar</a>
+    </nav>
+</header>
+
+<section class="hero" id="inicio">
+    <div>
+        <h2>SEU ESTILO,<br>NOSSA ESPECIALIDADE.</h2>
+        <p>Mais que um corte, uma experiência.</p>
+        <a href="#agendamento" class="botao">AGENDAR HORÁRIO</a>
+    </div>
+</section>
+
+<section id="cortes" class="cortes">
+    <h2>ESCOLHA SEU CORTE</h2>
+    <p>Confira nossos serviços e escolha o seu favorito.</p>
+
+    <div class="lista-cortes">
+
+        <div class="corte">
+            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=500" alt="Corte degradê">
+            <h3>Degradê</h3>
+            <p>Acabamento moderno e estiloso.</p>
+            <strong>R$ 35,00</strong>
+            <button onclick="selecionarCorte('Degradê', 35)">Escolher corte</button>
+        </div>
+
+        <div class="corte">
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=500" alt="Corte social">
+            <h3>Corte Social</h3>
+            <p>Elegância para qualquer ocasião.</p>
+            <strong>R$ 35,00</strong>
+            <button onclick="selecionarCorte('Corte Social', 30)">Escolher corte</button>
+        </div>
+
+        <div class="corte">
+            <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=500" alt="Barba">
+            <h3>Barba</h3>
+            <p>Barba alinhada e bem cuidada.</p>
+            <strong>R$ 40,00</strong>
+            <button onclick="selecionarCorte('Barba', 20)">Escolher corte</button>
+        </div>
+
+        <div class="corte">
+            <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=500" alt="Corte e barba">
+            <h3>Corte + Barba</h3>
+            <p>Visual completo e renovado.</p>
+            <strong>R$ 90,00</strong>
+            <button onclick="selecionarCorte('Corte + Barba', 50)">Escolher corte</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="agendamento" id="agendamento">
+    <h2>AGENDE SEU HORÁRIO</h2>
+    <p>Preencha os dados para reservar seu atendimento.</p>
+
+    <form id="formAgendamento">
+
+        <label>Seu nome:</label>
+        <input type="text" id="nome" placeholder="Digite seu nome" required>
+
+        <label>Telefone:</label>
+        <input type="tel" id="telefone" placeholder="(00) 00000-0000" required>
+
+        <label>Corte escolhido:</label>
+        <input type="text" id="corteEscolhido" placeholder="Selecione um corte acima" readonly required>
+
+        <label>Data:</label>
+        <input type="date" id="data" required>
+
+        <label>Horário:</label>
+        <select id="horario" required>
+            <option value="">Selecione um horário</option>
+            <option>09:00</option>
+            <option>10:00</option>
+            <option>11:00</option>
+            <option>13:00</option>
+            <option>14:00</option>
+            <option>15:00</option>
+            <option>16:00</option>
+            <option>17:00</option>
+            <option>18:00</option>
+        </select>
+
+        <div class="resumo">
+            <h3>Resumo do pedido</h3>
+            <p id="resumoCorte">Nenhum corte selecionado</p>
+            <h2 id="preco">Total: R$ 0,00</h2>
+        </div>
+
+        <button type="submit" class="confirmar">
+            CONFIRMAR AGENDAMENTO
+        </button>
+
+    </form>
+
+    <p id="mensagem"></p>
+</section>
+
+<footer>
+    <h3>✂ BARBEARIA ELITE</h3>
+    <p>Seu estilo começa aqui.</p>
+    <p>© 2026 Barbearia Elite - Todos os direitos reservados.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

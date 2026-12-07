@@ -1,0 +1,319 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #111;
+    color: white;
+}
+
+header {
+    background: #080808;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #d6a943;
+    font-size: 23px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #d6a943;
+}
+
+.hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    padding: 60px 10%;
+    background:
+        linear-gradient(90deg, #000 10%, #000b 60%, #0005),
+        url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600")
+        center/cover;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.destaque {
+    color: #d6a943;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 58px);
+    margin: 20px 0;
+}
+
+.hero p {
+    color: #ccc;
+    margin-bottom: 30px;
+    font-size: 19px;
+}
+
+.botao,
+.confirmar {
+    display: inline-block;
+    background: #d6a943;
+    color: #111;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.botao:hover,
+button:hover {
+    background: #f1c765;
+}
+
+.cortes {
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.cortes h2,
+.agendamento h2 {
+    color: #d6a943;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.subtitulo {
+    color: #bbb;
+    margin-bottom: 35px;
+}
+
+.lista-cortes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.corte {
+    background: #202020;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.corte:hover {
+    transform: translateY(-6px);
+}
+
+.corte img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.corte-info {
+    padding: 20px;
+}
+
+.corte h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.corte p {
+    color: #bbb;
+    min-height: 35px;
+}
+
+.corte strong {
+    display: block;
+    color: #d6a943;
+    font-size: 23px;
+    margin: 15px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    background: #d6a943;
+    color: #111;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.agendamento {
+    background: #1b1b1b;
+    padding: 75px 20px;
+    text-align: center;
+}
+
+form {
+    max-width: 500px;
+    margin: auto;
+    text-align: left;
+}
+
+form label {
+    display: block;
+    margin: 17px 0 8px;
+}
+
+form input,
+form select {
+    width: 100%;
+    padding: 14px;
+    background: #303030;
+    border: 1px solid #555;
+    border-radius: 5px;
+    color: white;
+    outline: none;
+}
+
+form input:focus,
+form select:focus {
+    border-color: #d6a943;
+}
+
+.resumo {
+    background: #292929;
+    padding: 20px;
+    margin: 25px 0;
+    border-left: 4px solid #d6a943;
+    border-radius: 5px;
+}
+
+.resumo h3 {
+    margin-bottom: 15px;
+}
+
+.resumo p {
+    color: #ccc;
+}
+
+.resumo h2 {
+    margin-top: 15px;
+    font-size: 22px;
+}
+
+.confirmar {
+    width: 100%;
+    font-size: 15px;
+}
+
+#mensagem {
+    color: #ffb0a0;
+    margin-top: 15px;
+}
+
+footer {
+    background: #080808;
+    padding: 35px;
+    text-align: center;
+    color: #aaa;
+}
+
+footer h3 {
+    color: #d6a943;
+    margin-bottom: 12px;
+}
+
+footer p {
+    margin: 8px;
+}
+
+/* Página de confirmação */
+
+.confirmacao {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.confirmacao-card {
+    width: 100%;
+    max-width: 550px;
+    background: #222;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.confirmacao-card .icone {
+    color: #d6a943;
+    font-size: 65px;
+}
+
+.confirmacao-card h2 {
+    color: #d6a943;
+    margin: 15px 0;
+}
+
+.confirmacao-card p {
+    color: #ccc;
+    margin: 12px 0;
+}
+
+.confirmacao-card .resumo {
+    text-align: left;
+}
+
+.confirmacao-card .botao {
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 420px;
+        padding: 35px 7%;
+    }
+
+    .cortes h2,
+    .agendamento h2 {
+        font-size: 25px;
+    }
+
+    .confirmacao-card {
+        padding: 22px;
+    }
+}
