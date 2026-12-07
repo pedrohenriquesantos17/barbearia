@@ -1,124 +1,177 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barbearia Elite</title>
+
+    <title>Black Gold Barber | Barbearia Masculina</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<header>
-    <h1>✂ BARBEARIA ELITE</h1>
+<header class="header">
+    <div class="logo">BLACK<span> GOLD</span></div>
+
     <nav>
         <a href="#inicio">Início</a>
-        <a href="#cortes">Cortes</a>
-        <a href="#agendamento">Agendar</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#agendar">Agendamento</a>
     </nav>
+
+    <a href="#agendar" class="header-btn">AGENDAR</a>
 </header>
 
 <section class="hero" id="inicio">
-    <div>
-        <h2>SEU ESTILO,<br>NOSSA ESPECIALIDADE.</h2>
-        <p>Mais que um corte, uma experiência.</p>
-        <a href="#agendamento" class="botao">AGENDAR HORÁRIO</a>
+    <div class="hero-content">
+        <span class="subtitle">ESTILO • PERSONALIDADE • ATITUDE</span>
+
+        <h1>
+            SEU ESTILO.<br>
+            SUAS REGRAS.
+        </h1>
+
+        <p>
+            Muito mais que um corte.
+            Uma experiência feita para homens de atitude.
+        </p>
+
+        <a href="#agendar" class="btn">AGENDAR HORÁRIO</a>
     </div>
 </section>
 
-<section id="cortes" class="cortes">
-    <h2>ESCOLHA SEU CORTE</h2>
-    <p>Confira nossos serviços e escolha o seu favorito.</p>
+<section class="services" id="servicos">
 
-    <div class="lista-cortes">
+    <span class="subtitle">O QUE FAZEMOS</span>
+    <h2>NOSSOS SERVIÇOS</h2>
 
-        <div class="corte">
-            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=500" alt="Corte degradê">
-            <h3>Degradê</h3>
-            <p>Acabamento moderno e estiloso.</p>
-            <strong>R$ 35,00</strong>
-            <button onclick="selecionarCorte('Degradê', 35)">Escolher corte</button>
+    <div class="service-grid">
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=700" alt="Corte masculino">
+            <div class="service-info">
+                <h3>Corte masculino</h3>
+                <p>Cortes modernos e tradicionais.</p>
+                <strong>R$ 45,00</strong>
+            </div>
         </div>
 
-        <div class="corte">
-            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=500" alt="Corte social">
-            <h3>Corte Social</h3>
-            <p>Elegância para qualquer ocasião.</p>
-            <strong>R$ 35,00</strong>
-            <button onclick="selecionarCorte('Corte Social', 30)">Escolher corte</button>
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700" alt="Barba masculina">
+            <div class="service-info">
+                <h3>Barba</h3>
+                <p>Modelagem e acabamento profissional.</p>
+                <strong>R$ 30,00</strong>
+            </div>
         </div>
 
-        <div class="corte">
-            <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=500" alt="Barba">
-            <h3>Barba</h3>
-            <p>Barba alinhada e bem cuidada.</p>
-            <strong>R$ 40,00</strong>
-            <button onclick="selecionarCorte('Barba', 20)">Escolher corte</button>
-        </div>
-
-        <div class="corte">
-            <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=500" alt="Corte e barba">
-            <h3>Corte + Barba</h3>
-            <p>Visual completo e renovado.</p>
-            <strong>R$ 90,00</strong>
-            <button onclick="selecionarCorte('Corte + Barba', 50)">Escolher corte</button>
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=700" alt="Corte e barba">
+            <div class="service-info">
+                <h3>Corte + Barba</h3>
+                <p>O visual completo para você.</p>
+                <strong>R$ 65,00</strong>
+            </div>
         </div>
 
     </div>
 </section>
 
-<section class="agendamento" id="agendamento">
+<section class="about" id="sobre">
+
+    <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?w=900" alt="Interior de barbearia">
+    </div>
+
+    <div class="about-text">
+        <span class="subtitle">BLACK GOLD BARBER</span>
+
+        <h2>ESTILO É NOSSA MARCA.</h2>
+
+        <p>
+            Criamos uma experiência diferenciada para o
+            público masculino. Profissionais preparados,
+            ambiente confortável e atenção em cada detalhe.
+        </p>
+
+        <a href="#agendar" class="btn">CONHEÇA NOSSA BARBEARIA</a>
+    </div>
+
+</section>
+
+<section class="gallery" id="galeria">
+    <span class="subtitle">NOSSO TRABALHO</span>
+    <h2>GALERIA DE ESTILOS</h2>
+
+    <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=700" alt="Corte masculino">
+        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=700" alt="Degradê masculino">
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700" alt="Barba profissional">
+        <img src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?w=700" alt="Barbearia">
+    </div>
+</section>
+
+<section class="booking" id="agendar">
+
+    <span class="subtitle">RESERVE SEU MOMENTO</span>
     <h2>AGENDE SEU HORÁRIO</h2>
-    <p>Preencha os dados para reservar seu atendimento.</p>
 
-    <form id="formAgendamento">
+    <p>Escolha seu serviço, barbeiro, data e horário.</p>
 
-        <label>Seu nome:</label>
-        <input type="text" id="nome" placeholder="Digite seu nome" required>
+    <form id="bookingForm">
 
-        <label>Telefone:</label>
-        <input type="tel" id="telefone" placeholder="(00) 00000-0000" required>
+        <label>Nome completo</label>
+        <input type="text" id="name" placeholder="Seu nome" required>
 
-        <label>Corte escolhido:</label>
-        <input type="text" id="corteEscolhido" placeholder="Selecione um corte acima" readonly required>
+        <label>WhatsApp</label>
+        <input type="tel" id="phone" placeholder="(00) 00000-0000" required>
 
-        <label>Data:</label>
-        <input type="date" id="data" required>
-
-        <label>Horário:</label>
-        <select id="horario" required>
-            <option value="">Selecione um horário</option>
-            <option>09:00</option>
-            <option>10:00</option>
-            <option>11:00</option>
-            <option>13:00</option>
-            <option>14:00</option>
-            <option>15:00</option>
-            <option>16:00</option>
-            <option>17:00</option>
-            <option>18:00</option>
+        <label>Escolha o serviço</label>
+        <select id="service" required>
+            <option value="">Selecione</option>
+            <option value="Corte masculino">Corte masculino - R$ 45</option>
+            <option value="Barba">Barba - R$ 30</option>
+            <option value="Corte + Barba">Corte + Barba - R$ 65</option>
         </select>
 
-        <div class="resumo">
-            <h3>Resumo do pedido</h3>
-            <p id="resumoCorte">Nenhum corte selecionado</p>
-            <h2 id="preco">Total: R$ 0,00</h2>
+        <label>Escolha o barbeiro</label>
+        <select id="barber" required>
+            <option value="">Selecione</option>
+            <option value="Barbeiro 1">Barbeiro 1</option>
+            <option value="Barbeiro 2">Barbeiro 2</option>
+        </select>
+
+        <label>Escolha a data</label>
+        <input type="date" id="date" required>
+
+        <label>Horários disponíveis</label>
+        <div id="times" class="times">
+            Selecione uma data.
         </div>
 
-        <button type="submit" class="confirmar">
+        <input type="hidden" id="selectedTime">
+
+        <button type="submit" class="btn">
             CONFIRMAR AGENDAMENTO
         </button>
 
     </form>
 
-    <p id="mensagem"></p>
+    <div id="confirmation"></div>
+
 </section>
 
 <footer>
-    <h3>✂ BARBEARIA ELITE</h3>
+    <h2>BLACK GOLD BARBER</h2>
     <p>Seu estilo começa aqui.</p>
-    <p>© 2026 Barbearia Elite - Todos os direitos reservados.</p>
+    <p>© 2026 Black Gold Barber.</p>
 </footer>
 
 <script src="script.js"></script>
+
 </body>
 </html>
