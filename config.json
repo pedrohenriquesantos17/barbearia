@@ -1,0 +1,37 @@
+{
+  "barbeiros": [
+    {
+      "id": 1,
+      "nome": "Barbeiro 1",
+      "ativo": true
+    },
+    {
+      "id": 2,
+      "nome": "Barbeiro 2",
+      "ativo": true
+    }
+  ],
+  "servicos": [
+    {
+      "id": 1,
+      "nome": "Corte masculino",
+      "preco": 45,
+      "duracao": 30,
+      "ativo": true
+    },
+    {
+      "id": 2,
+      "nome": "Barba",
+      "preco": 30,
+      "duracao": 30,
+      "ativo": true
+    },
+    {
+      "id": 3,
+      "nome": "Corte + Barba",
+      "preco": 65,
+      "duracao": 60,
+      "ativo": true
+    }
+  ]
+}

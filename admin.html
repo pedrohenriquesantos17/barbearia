@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel - Black Gold Barber</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { min-height: 100vh; background: #0f0f0f; }
+        .admin { max-width: 980px; margin: 0 auto; padding: 50px 20px; }
+        .admin h1 { color: #d4af37; margin-bottom: 30px; }
+        .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .admin-card { background: #202020; border: 1px solid #3b3020; padding: 24px; }
+        .admin-card h2 { color: #d4af37; font-size: 24px; }
+        .admin-form { display: grid; gap: 10px; margin-bottom: 20px; }
+        .admin-form input, .admin-form button { padding: 12px; }
+        .admin-list { display: grid; gap: 10px; }
+        .admin-item { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; background: #151515; padding: 12px; }
+        .admin-item button { padding: 8px; cursor: pointer; }
+        .admin-item .excluir { color: #ffaaaa; border: 1px solid #8b4040; background: #291616; }
+        .admin-item .status { color: #9be8b2; }
+        .admin-item .status.inativo { color: #ffaaaa; }
+        .agenda-admin { margin-top: 24px; max-width: none; border-top: 3px solid #d4af37; }
+        .agenda-filtros { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+        .agenda-filtros label { display: block; color: #d4af37; margin-bottom: 8px; }
+        .agenda-filtros select, .agenda-filtros input { width: 100%; padding: 12px; background: #101010; color: white; border: 1px solid #444; }
+        .agenda-dia-botoes { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; }
+        .agenda-dia-botoes button { padding: 10px; background: #101010; color: white; border: 1px solid #555; cursor: pointer; }
+        .agenda-dia-botoes button:hover { border-color: #d4af37; color: #d4af37; }
+        .agenda-resultado { display: grid; gap: 12px; }
+        .agenda-item { display: grid; grid-template-columns: 100px 1fr auto; gap: 15px; align-items: center; padding: 16px; background: #151515; border-left: 3px solid #d4af37; }
+        .agenda-item div { display: grid; gap: 4px; }
+        .agenda-item strong { color: #d4af37; font-size: 20px; }
+        .agenda-cancelar { padding: 10px; color: #ffaaaa; background: #291616; border: 1px solid #8b4040; cursor: pointer; }
+        @media (max-width: 700px) { .admin-grid { grid-template-columns: 1fr; } .agenda-filtros, .agenda-dia-botoes, .agenda-item { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <main class="admin">
+        <a href="/" style="color:#d4af37">← Voltar ao site</a>
+        <h1>Painel administrativo</h1>
+
+        <section class="admin-card agenda-admin">
+            <h2>Consulta de reservas</h2>
+            <div class="agenda-filtros">
+                <div>
+                    <label for="agendaBarbeiro">Barbeiro</label>
+                    <select id="agendaBarbeiro">
+                        <option value="">Todos os barbeiros</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="agendaData">Data</label>
+                    <input type="date" id="agendaData">
+                </div>
+                <div class="agenda-dia-botoes">
+                    <button type="button" id="agendaAnterior">← Dia anterior</button>
+                    <button type="button" id="agendaHoje">Hoje</button>
+                    <button type="button" id="agendaProximo">Próximo dia →</button>
+                </div>
+            </div>
+            <div id="agendaResultado" class="agenda-resultado" aria-live="polite"></div>
+        </section>
+
+        <div class="admin-grid" style="margin-top:24px">
+            <section class="admin-card">
+                <h2>Barbeiros</h2>
+                <form id="barberForm" class="admin-form">
+                    <input id="barberName" placeholder="Nome do barbeiro" required>
+                    <button type="submit">Adicionar barbeiro</button>
+                </form>
+                <div id="barberList" class="admin-list"></div>
+            </section>
+
+            <section class="admin-card">
+                <h2>Serviços</h2>
+                <form id="serviceForm" class="admin-form">
+                    <input id="serviceName" placeholder="Nome do serviço" required>
+                    <input id="servicePrice" type="number" min="0" step="0.01" placeholder="Preço" required>
+                    <input id="serviceDuration" type="number" min="5" step="5" value="30" placeholder="Duração em minutos" required>
+                    <button type="submit">Adicionar serviço</button>
+                </form>
+                <div id="serviceList" class="admin-list"></div>
+            </section>
+        </div>
+    </main>
+
+    <script src="admin.js" defer></script>
+</body>
+</html>

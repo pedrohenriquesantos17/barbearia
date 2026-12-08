@@ -1,178 +1,374 @@
+"use strict";
+
+// ========================================
+// BLACK GOLD BARBER
+// SISTEMA DE AGENDAMENTO
+// ========================================
 
 const form = document.getElementById("bookingForm");
 const dateInput = document.getElementById("date");
+const barberInput = document.getElementById("barber");
+const serviceInput = document.getElementById("service");
+
 const timesContainer = document.getElementById("times");
 const selectedTime = document.getElementById("selectedTime");
 const confirmation = document.getElementById("confirmation");
 
-const availableTimes = [
-    "08:00", "09:00", "10:00",
-    "11:00", "13:00", "14:00",
-    "15:00", "16:00", "17:00",
-    "18:00"
-];
+const submitButton = form.querySelector(
+    'button[type="submit"]'
+);
 
-const today = new Date();
+let enviando = false;
+let consultaAtual = 0;
 
-const localToday = [
-    today.getFullYear(),
-    String(today.getMonth() + 1).padStart(2, "0"),
-    String(today.getDate()).padStart(2, "0")
-].join("-");
+// ========================================
+// DATA LOCAL
+// ========================================
 
-dateInput.min = localToday;
+function obterDataLocal() {
+    const agora = new Date();
 
-function getBookings() {
-    return JSON.parse(
-        localStorage.getItem("barberBookings") || "[]"
-    );
+    const ano = agora.getFullYear();
+    const mes = String(agora.getMonth() + 1).padStart(2, "0");
+    const dia = String(agora.getDate()).padStart(2, "0");
+
+    return `${ano}-${mes}-${dia}`;
 }
 
-function updateTimes() {
-    const date = dateInput.value;
-    const barber = document.getElementById("barber").value;
+dateInput.min = obterDataLocal();
 
+// ========================================
+// MENSAGENS
+// ========================================
+
+function mostrarMensagem(elemento, mensagem, tipo = "") {
+    elemento.textContent = mensagem;
+    elemento.dataset.tipo = tipo;
+}
+
+function limparConfirmacao() {
+    confirmation.textContent = "";
+    confirmation.dataset.tipo = "";
+}
+
+// ========================================
+// CONTROLE DE HORÁRIOS
+// ========================================
+
+function limparSelecao() {
     selectedTime.value = "";
-    timesContainer.innerHTML = "";
 
-    if (!date || !barber) {
-        timesContainer.textContent =
-            "Escolha primeiro o barbeiro e a data.";
-        return;
-    }
-
-    if (date < localToday) {
-        timesContainer.textContent =
-            "Escolha uma data válida.";
-        return;
-    }
-
-    const bookings = getBookings();
-
-    availableTimes.forEach(time => {
-
-        const occupied = bookings.some(booking =>
-            booking.date === date &&
-            booking.barber === barber &&
-            booking.time === time
-        );
-
-        const button = document.createElement("button");
-
-        button.type = "button";
-        button.className = "time-btn";
-        button.textContent = occupied
-            ? time + " (Ocupado)"
-            : time;
-
-        button.disabled = occupied;
-
-        button.addEventListener("click", () => {
-
-            document.querySelectorAll(".time-btn")
-                .forEach(btn =>
-                    btn.classList.remove("selected")
-                );
-
-            button.classList.add("selected");
-            selectedTime.value = time;
-        });
-
-        timesContainer.appendChild(button);
+    document.querySelectorAll(".time-btn").forEach(botao => {
+        botao.classList.remove("selected");
+        botao.setAttribute("aria-pressed", "false");
     });
 }
 
-dateInput.addEventListener("change", updateTimes);
+function selecionarHorario(botao, horario) {
+    limparSelecao();
 
-document.getElementById("barber")
-    .addEventListener("change", updateTimes);
+    selectedTime.value = horario;
 
-form.addEventListener("submit", event => {
+    botao.classList.add("selected");
+    botao.setAttribute("aria-pressed", "true");
+}
 
+// ========================================
+// CONSULTAR DISPONIBILIDADE
+// ========================================
+
+async function carregarHorarios() {
+    const identificador = ++consultaAtual;
+
+    limparSelecao();
+    limparConfirmacao();
+
+    const data = dateInput.value;
+    const barbeiro = barberInput.value;
+
+    timesContainer.innerHTML = "";
+
+    if (!data || !barbeiro) {
+        mostrarMensagem(
+            timesContainer,
+            "Escolha um barbeiro e uma data."
+        );
+        return;
+    }
+
+    if (data < obterDataLocal()) {
+        mostrarMensagem(
+            timesContainer,
+            "Não é possível escolher uma data passada.",
+            "erro"
+        );
+        return;
+    }
+
+    mostrarMensagem(
+        timesContainer,
+        "Consultando horários disponíveis..."
+    );
+
+    try {
+        const parametros = new URLSearchParams({
+            data,
+            barbeiro
+        });
+
+        const resposta = await fetch(
+            `/api/availability?${parametros}`,
+            {
+                headers: {
+                    "Accept": "application/json"
+                }
+            }
+        );
+
+        const resultado = await resposta.json();
+
+        if (identificador !== consultaAtual) return;
+
+        if (!resposta.ok) {
+            throw new Error(
+                resultado.erro || "Erro ao consultar horários."
+            );
+        }
+
+        timesContainer.innerHTML = "";
+
+        if (!Array.isArray(resultado.horarios)) {
+            throw new Error("Resposta inválida do servidor.");
+        }
+
+        if (resultado.horarios.length === 0) {
+            mostrarMensagem(
+                timesContainer,
+                "Todos os horários estão ocupados nesta data."
+            );
+            return;
+        }
+
+        resultado.horarios.forEach(horario => {
+            const botao = document.createElement("button");
+
+            botao.type = "button";
+            botao.className = "time-btn";
+            botao.textContent = horario;
+
+            botao.setAttribute("aria-pressed", "false");
+
+            botao.addEventListener("click", () => {
+                selecionarHorario(botao, horario);
+                limparConfirmacao();
+            });
+
+            timesContainer.appendChild(botao);
+        });
+
+    } catch (erro) {
+        if (identificador !== consultaAtual) return;
+
+        console.error("Erro na consulta:", erro);
+
+        mostrarMensagem(
+            timesContainer,
+            "Não foi possível consultar os horários. Tente novamente.",
+            "erro"
+        );
+    }
+}
+
+// ========================================
+// VALIDAR FORMULÁRIO
+// ========================================
+
+function validarDados(dados) {
+    if (
+        !dados.nome ||
+        !dados.telefone ||
+        !dados.servico ||
+        !dados.barbeiro ||
+        !dados.data ||
+        !dados.horario
+    ) {
+        return "Preencha todos os campos e escolha um horário.";
+    }
+
+    if (dados.nome.length > 100) {
+        return "O nome deve ter até 100 caracteres.";
+    }
+
+    if (dados.telefone.length > 30) {
+        return "Confira o número de WhatsApp.";
+    }
+
+    if (dados.data < obterDataLocal()) {
+        return "Escolha uma data válida.";
+    }
+
+    return null;
+}
+
+// ========================================
+// ENVIAR AGENDAMENTO
+// ========================================
+
+form.addEventListener("submit", async event => {
     event.preventDefault();
 
-    const name = document.getElementById("name")
-        .value.trim();
+    if (enviando) return;
 
-    const phone = document.getElementById("phone")
-        .value.trim();
-
-    const service = document.getElementById("service").value;
-
-    const barber = document.getElementById("barber").value;
-
-    const date = dateInput.value;
-    const time = selectedTime.value;
-
-    if (!name || !phone || !service ||
-        !barber || !date || !time) {
-
-        alert("Preencha todos os campos.");
-        return;
-    }
-
-    if (date < localToday) {
-        alert("Data inválida.");
-        return;
-    }
-
-    const bookings = getBookings();
-
-    const occupied = bookings.some(booking =>
-        booking.date === date &&
-        booking.barber === barber &&
-        booking.time === time
-    );
-
-    if (occupied) {
-        alert("Esse horário já foi reservado!");
-
-        updateTimes();
-        return;
-    }
-
-    const booking = {
-        id: crypto.randomUUID(),
-        name,
-        phone,
-        service,
-        barber,
-        date,
-        time,
-        createdAt: new Date().toISOString()
+    const dados = {
+        nome: document.getElementById("name").value.trim(),
+        telefone: document.getElementById("phone").value.trim(),
+        servico: serviceInput.value,
+        barbeiro: barberInput.value,
+        data: dateInput.value,
+        horario: selectedTime.value
     };
 
-    bookings.push(booking);
+    const erroValidacao = validarDados(dados);
 
-    localStorage.setItem(
-        "barberBookings",
-        JSON.stringify(bookings)
-    );
+    if (erroValidacao) {
+        alert(erroValidacao);
+        return;
+    }
 
-    confirmation.innerHTML = `
-        <h3>AGENDAMENTO REGISTRADO!</h3>
-        <p>Cliente: ${escapeHTML(name)}</p>
-        <p>Serviço: ${escapeHTML(service)}</p>
-        <p>Barbeiro: ${escapeHTML(barber)}</p>
-        <p>Data: ${date}</p>
-        <p>Horário: ${time}</p>
-        <p>Reserva salva neste navegador.</p>
-    `;
+    enviando = true;
 
-    form.reset();
+    submitButton.disabled = true;
+    submitButton.textContent = "PROCESSANDO AGENDAMENTO...";
 
-    selectedTime.value = "";
+    try {
+        const resposta = await fetch("/api/bookings", {
+            method: "POST",
 
-    timesContainer.textContent =
-        "Escolha uma data primeiro.";
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+
+            body: JSON.stringify(dados)
+        });
+
+        const resultado = await resposta.json();
+
+        if (resposta.status === 409) {
+            mostrarMensagem(
+                confirmation,
+                "Este horário acabou de ser reservado por outra pessoa. Escolha outro.",
+                "erro"
+            );
+
+            await carregarHorarios();
+            return;
+        }
+
+        if (!resposta.ok) {
+            throw new Error(
+                resultado.erro || "Não foi possível realizar a reserva."
+            );
+        }
+
+        // Confirmação do servidor
+        mostrarMensagem(
+            confirmation,
+            `AGENDAMENTO CONFIRMADO!
+
+Cliente: ${dados.nome}
+Serviço: ${dados.servico}
+Barbeiro: ${dados.barbeiro}
+Data: ${dados.data}
+Horário: ${dados.horario}
+
+Sua reserva foi registrada com sucesso.`,
+            "sucesso"
+        );
+
+        form.reset();
+
+        selectedTime.value = "";
+
+        timesContainer.textContent =
+            "Escolha uma data e um barbeiro.";
+
+        confirmation.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    } catch (erro) {
+        console.error("Erro no agendamento:", erro);
+
+        mostrarMensagem(
+            confirmation,
+            erro.message || "Erro de conexão. Tente novamente.",
+            "erro"
+        );
+
+    } finally {
+        enviando = false;
+
+        submitButton.disabled = false;
+
+        submitButton.textContent =
+            "CONFIRMAR AGENDAMENTO →";
+    }
 });
 
-function escapeHTML(value) {
-    return value.replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
+// ========================================
+// ATUALIZAÇÃO AUTOMÁTICA DOS HORÁRIOS
+// ========================================
+
+dateInput.addEventListener("change", carregarHorarios);
+barberInput.addEventListener("change", carregarHorarios);
+serviceInput.addEventListener("change", limparConfirmacao);
+
+// ========================================
+// INICIALIZAÇÃO
+// ========================================
+
+mostrarMensagem(
+    timesContainer,
+    "Escolha um barbeiro e uma data para consultar os horários."
+);
+
+async function carregarOpcoes() {
+    try {
+        const [respostaBarbeiros, respostaServicos] = await Promise.all([
+            fetch("/api/barbers", { headers: { "Accept": "application/json" } }),
+            fetch("/api/services", { headers: { "Accept": "application/json" } })
+        ]);
+
+        const barbeiros = await respostaBarbeiros.json();
+        const servicos = await respostaServicos.json();
+
+        barberInput.innerHTML = '<option value="">Selecione um barbeiro</option>';
+        barbeiros.forEach(barbeiro => {
+            barberInput.insertAdjacentHTML("beforeend", `<option value="${barbeiro.nome}">${barbeiro.nome}</option>`);
+        });
+
+        const agendaBarbeiroAtual = document.getElementById("agendaBarbeiro");
+        if (agendaBarbeiroAtual) {
+            agendaBarbeiroAtual.innerHTML = '<option value="">Todos os barbeiros</option>';
+            barbeiros.forEach(barbeiro => {
+                agendaBarbeiroAtual.insertAdjacentHTML("beforeend", `<option value="${barbeiro.nome}">${barbeiro.nome}</option>`);
+            });
+        }
+
+        serviceInput.innerHTML = '<option value="">Selecione um serviço</option>';
+        servicos.forEach(servico => {
+            serviceInput.insertAdjacentHTML("beforeend", `<option value="${servico.nome}">${servico.nome} - R$ ${Number(servico.preco).toFixed(2)}</option>`);
+        });
+    } catch (erro) {
+        console.error("Erro ao carregar opções:", erro);
+    }
 }
+
+async function inicializar() {
+    await carregarOpcoes();
+    if (dateInput.value && barberInput.value) carregarHorarios();
+}
+
+inicializar();

@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "nome": "pedro",
+    "telefone": "4540028922",
+    "servico_id": 1,
+    "servico": "Corte Simples",
+    "preco": 50,
+    "data": "2026-12-20",
+    "hora": "17:30",
+    "criado_em": "2026-12-08T13:00:47.935Z"
+  },
+  {
+    "id": 2,
+    "nome": "pedro",
+    "telefone": "4540028922",
+    "servico_id": 2,
+    "servico": "Corte + Barba",
+    "preco": 80,
+    "data": "2026-12-21",
+    "hora": "09:30",
+    "criado_em": "2026-12-08T13:07:43.928Z"
+  },
+  {
+    "id": 3,
+    "nome": "pedro",
+    "telefone": "4540028922",
+    "servico_id": 2,
+    "servico": "Corte + Barba",
+    "preco": 80,
+    "data": "2026-12-16",
+    "hora": "16:30",
+    "criado_em": "2026-12-08T13:09:29.546Z"
+  },
+  {
+    "id": 8,
+    "nome": "pero",
+    "telefone": "4540028922",
+    "servico_id": 3,
+    "servico": "Corte + Barba",
+    "preco": 65,
+    "barbeiro": "Barbeiro 1",
+    "data": "2026-12-08",
+    "hora": "11:30",
+    "criado_em": "2026-12-08T14:04:33.806Z"
+  }
+]
